@@ -180,6 +180,20 @@ Create `.env` in backend:
 GROQ_API_KEY=place_api_key
 ```
 
+## UI Preview
+
+### Journal Entry Page
+![Journal Entry](docs/journal-entry.png)
+
+### Emotion Analysis
+![Not Analysis](docs/not-analysis.png)
+
+### Emotion Analysis
+![Analysis](docs/analysis.png)
+
+### Insights Dashboard
+![Insights](docs/insights.png)
+
 ---
 
 ## Future Improvements
