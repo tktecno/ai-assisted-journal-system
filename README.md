@@ -1,36 +1,191 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# AI Assisted Journal System
 
-## Getting Started
+## Overview
 
-First, run the development server:
+This project is an AI-powered journal system where users write reflections after immersive nature sessions such as **forest, ocean, or mountain**.
 
-```bash
-npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
+The system stores journal entries, analyzes emotions using an LLM, and provides insights into the user's mental state over time.
+
+---
+
+## Features
+
+### 1. Create Journal Entry
+
+Users can submit a journal entry with an ambience.
+
+Endpoint:
+
+```
+POST /api/journal
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+Example request:
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+```json
+{
+"userId": "123",
+"ambience": "forest",
+"text": "I felt calm today after listening to the rain."
+}
+```
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+---
 
-## Learn More
+### 2. Retrieve Journal Entries
 
-To learn more about Next.js, take a look at the following resources:
+Fetch all entries for a user.
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+```
+GET /api/journal/:userId
+```
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+---
 
-## Deploy on Vercel
+### 3. Emotion Analysis using LLM
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
+Analyze the emotional tone of a journal entry using a language model.
 
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+```
+POST /api/journal/analyze
+```
+
+Example response:
+
+```json
+{
+"emotion": "calm",
+"keywords": ["rain","nature"],
+"summary": "User experienced relaxation during the forest session"
+}
+```
+
+---
+
+### 4. User Insights
+
+Generate insights about user mental patterns.
+
+```
+GET /api/journal/insights/:userId
+```
+
+Example response:
+
+```json
+{
+"totalEntries": 8,
+"topEmotion": "calm",
+"mostUsedAmbience": "forest",
+"recentKeywords": ["focus","nature","rain"]
+}
+```
+
+---
+
+## Tech Stack
+
+### Backend
+
+* Node.js
+* Express
+* SQLite
+
+### Frontend
+
+* React (Vite)
+* Axios
+
+### AI
+
+* Groq API
+* Llama 3.1 model
+
+---
+
+## Project Structure
+
+```
+ai_journal_system
+│
+├ backend
+│ ├ controllers
+│ ├ routes
+│ ├ services
+│ ├ db.js
+│ └ server.js
+│
+├ frontend
+│ ├ src
+│ ├ App.jsx
+│ └ JournalPage.jsx
+│
+├ README.md
+└ ARCHITECTURE.md
+```
+
+---
+
+## Setup Instructions
+
+### Clone repository
+
+```
+git clone <repo-url>
+```
+
+---
+
+### Backend Setup
+
+```
+cd backend
+npm install
+npm run dev
+```
+
+Backend runs on:
+
+```
+http://localhost:5000
+```
+
+---
+
+### Frontend Setup
+
+```
+cd frontend
+npm install
+npm run dev
+```
+
+Frontend runs on:
+
+```
+http://localhost:5173
+```
+
+---
+
+## Run with Docker
+
+docker-compose up --build
+
+## Environment Variables
+
+Create `.env` in backend:
+
+```
+GROQ_API_KEY=place_api_key
+```
+
+---
+
+## Future Improvements
+
+* Authentication system
+* LLM streaming responses
+* Redis caching
+* Rate limiting
+* Docker deployment
