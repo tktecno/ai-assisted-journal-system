@@ -185,7 +185,7 @@ GROQ_API_KEY=place_api_key
 ### Journal Entry Page
 ![Journal Entry](docs/journal-entry.png)
 
-### Emotion Analysis
+### Emotion Not Analysis
 ![Not Analysis](docs/not-analysis.png)
 
 ### Emotion Analysis
